@@ -16,6 +16,6 @@ accelerate>=0.30.0
 pypdf>=4.0.0
 
 # Vietnamese word/sentence segmentation (optional, has regex fallback)
-underthesea>=6.8.0
+underthesea>=9.5.0
 
 numpy>=1.24.0
