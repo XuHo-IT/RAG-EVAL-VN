@@ -1,0 +1,20 @@
+{
+  "_comment": "The repo's About box — description, website and topics. GitHub stores these as repo settings rather than files, so nothing in git records what they are supposed to be; this file does. Apply with: python .github/apply_about.py --apply (needs `gh` authenticated).",
+
+  "description": "Which RAG configuration is actually best for your Vietnamese document? Runs several configs over the same doc and compares retrieval precision, answer relevance, latency and token cost. Open models only, no API key.",
+
+  "homepage": "https://huggingface.co/spaces/XuanHoa/rag-eval-vn",
+
+  "topics": [
+    "rag",
+    "vietnamese",
+    "nlp",
+    "evaluation",
+    "embeddings",
+    "retrieval",
+    "sentence-transformers",
+    "faiss",
+    "gradio",
+    "python"
+  ]
+}

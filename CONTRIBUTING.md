@@ -73,6 +73,24 @@ the list, and the UI renders whatever is in it.
 Prefer open models with no API key. That constraint is the point of the project:
 anyone can reproduce the numbers without an account.
 
+## Repository settings live in this repo too
+
+The About box and the `main` branch protection are GitHub *settings*, not files,
+so nothing in git normally records what they are supposed to be — and a reset,
+a transfer or a fork loses them silently. Two standard-library scripts keep them
+here instead:
+
+```bash
+python .github/apply_about.py              # dry run: current vs intended
+python .github/apply_about.py --apply
+python .github/apply_protection.py --apply
+```
+
+Both need the GitHub CLI authenticated with the `repo` scope and are only
+useful to a maintainer. If you rename a job in `ci.yml`, update the `contexts`
+list in `apply_protection.py` in the same pull request — a renamed job silently
+stops being a required check.
+
 ## Reporting a security problem
 
 Do not open a public issue — see [SECURITY.md](SECURITY.md).
