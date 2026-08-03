@@ -13,7 +13,7 @@ torch>=2.2.0
 accelerate>=0.30.0
 
 # Document reading
-pypdf>=4.0.0
+pypdf>=6.14.2
 
 # Vietnamese word/sentence segmentation (optional, has regex fallback)
 underthesea>=6.8.0
