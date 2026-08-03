@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      # torch and transformers move together; a version skew between them
+      # breaks model loading rather than failing at install time.
+      ml-stack:
+        patterns:
+          - "torch"
+          - "transformers"
+          - "accelerate"
+          - "sentence-transformers"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

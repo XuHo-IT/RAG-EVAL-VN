@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint and test (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      # Deliberately NOT installing requirements.txt. That pulls torch and
+      # sentence-transformers (~2 GB of wheels) and the first real run
+      # downloads 6-7 GB of model weights. The tests stub those modules out —
+      # see tests/conftest.py — so CI only needs numpy, pytest and ruff.
+      - run: pip install pytest numpy ruff
+
+      - name: Lint
+        run: ruff check .
+
+      # No `ruff format --check` yet: the codebase predates any formatter and
+      # adopting one would rewrite 12 files in a single unrelated diff. Worth
+      # doing as its own deliberate change, not as a side effect of adding CI.
+
+      - name: Tests
+        run: pytest -q
+
+      # Catches syntax errors in the model-dependent modules that the tests
+      # cannot import.
+      - name: Every module compiles
+        run: python -m compileall -q app.py config.py models.py pipeline.py utils.py rag eval scripts
+
+      - name: requirements.txt is installable metadata
+        run: |
+          python - <<'PY'
+          import re, pathlib, sys
+          bad = []
+          for line in pathlib.Path("requirements.txt").read_text(encoding="utf-8").splitlines():
+              line = line.split("#", 1)[0].strip()
+              if not line:
+                  continue
+              if not re.match(r"^[A-Za-z0-9._-]+\s*(==|>=|<=|~=|>|<)?\s*[0-9A-Za-z._*+-]*$", line):
+                  bad.append(line)
+          if bad:
+              print("::error::unparseable requirement lines: %s" % bad)
+              sys.exit(1)
+          print("requirements.txt OK")
+          PY

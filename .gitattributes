@@ -1,0 +1,10 @@
+# Normalise line endings so Windows and Linux contributors do not produce
+# whole-file diffs against each other.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+
+# Precomputed demo data is generated, not hand-edited.
+data/precomputed_demo.json linguist-generated=true -diff

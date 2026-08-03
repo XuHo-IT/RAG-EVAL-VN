@@ -64,7 +64,7 @@ def search(
     scores, idxs = vindex.index.search(qvec, fetch_k)
     idxs = idxs[0].tolist()
     scores = scores[0].tolist()
-    cand = [(vindex.chunks[i], s) for i, s in zip(idxs, scores) if i != -1]
+    cand = [(vindex.chunks[i], s) for i, s in zip(idxs, scores, strict=True) if i != -1]
 
     if use_rerank and cand:
         cand = _rerank(question, [c for c, _ in cand], rerank_top_n)
@@ -85,5 +85,5 @@ def _rerank(question: str, chunks: list[str], top_n: int) -> list[tuple[str, flo
     raw = np.asarray(reranker.predict(pairs), dtype="float32")
     # bge-reranker xuất logit → sigmoid đưa về [0, 1] để hiển thị dễ đọc
     scores = 1.0 / (1.0 + np.exp(-raw))
-    ranked = sorted(zip(chunks, scores.tolist()), key=lambda x: x[1], reverse=True)
+    ranked = sorted(zip(chunks, scores.tolist(), strict=True), key=lambda x: x[1], reverse=True)
     return ranked[:top_n]

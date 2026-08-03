@@ -1,6 +1,10 @@
 
 #  RAG Eval Playground VN
 
+[![CI](https://github.com/XuHo-IT/RAG-EVAL-VN/actions/workflows/ci.yml/badge.svg)](https://github.com/XuHo-IT/RAG-EVAL-VN/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1F3B63.svg)](LICENSE)
+[![Demo](https://img.shields.io/badge/Demo-Hugging%20Face-FFD21E.svg)](https://huggingface.co/spaces/XuanHoa/rag-eval-vn)
+
 > Công cụ **đo lường thay vì đoán mò** khi chọn cấu hình RAG cho tài liệu tiếng Việt.
 
 Upload tài liệu tiếng Việt, đặt câu hỏi, rồi chạy **song song nhiều cấu hình RAG**

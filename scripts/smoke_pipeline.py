@@ -29,7 +29,7 @@ def main():
 
     print(f"\nTổng chunk: {run['n_chunks_total']}")
     print(f"Chunk lấy ra ({len(run['retrieved_chunks'])}):")
-    for i, (c, s) in enumerate(zip(run["retrieved_chunks"], run["retrieval_scores"])):
+    for i, (c, s) in enumerate(zip(run["retrieved_chunks"], run["retrieval_scores"], strict=True)):
         print(f"  #{i+1} (score {s:.3f}): {c[:100]}…")
     print(f"\nCâu trả lời: {run['answer']}")
     print(f"\nMetrics: {run['metrics']}")

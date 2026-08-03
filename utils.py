@@ -14,7 +14,7 @@ def read_document(path: str) -> str:
     if ext == ".pdf":
         return _read_pdf(path)
     if ext in (".txt", ".md"):
-        with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        with open(path, encoding="utf-8", errors="ignore") as f:
             return f.read()
     raise ValueError(f"Định dạng '{ext}' chưa hỗ trợ. Dùng .pdf, .txt hoặc .md.")
 

@@ -115,11 +115,11 @@ def on_upload(file) -> str:
     try:
         return read_document(file.name)
     except Exception as e:
-        raise gr.Error(f"Lỗi đọc tài liệu: {e}")
+        raise gr.Error(f"Lỗi đọc tài liệu: {e}") from e
 
 
 def run_comparison(document_text, question, reference, selected_ids, do_generate,
-                   progress=gr.Progress()):
+                   progress=gr.Progress()):  # noqa: B008 — Gradio injects the tracker via the default
     # Kiểm tra đầu vào thân thiện
     if not document_text or not document_text.strip():
         raise gr.Error("Chưa có nội dung tài liệu. Hãy nạp sample hoặc upload file.")
@@ -151,7 +151,7 @@ def load_precomputed():
         with open(PRECOMPUTED_PATH, encoding="utf-8") as f:
             data = json.load(f)
     except Exception as e:
-        raise gr.Error(f"Chưa có dữ liệu demo tính sẵn: {e}")
+        raise gr.Error(f"Chưa có dữ liệu demo tính sẵn: {e}") from e
     results = data["results"]
     return (
         data["document"], data["question"], data["reference"],
@@ -183,7 +183,10 @@ def _build_metrics_table(results: list[dict]) -> pd.DataFrame:
         cid = r["config_id"]
         cfg = get_config(cid)
 
-        def cell(metric):
+        # m và cid buộc qua tham số mặc định: hiện cell() chỉ được gọi ngay
+        # trong vòng lặp nên late binding chưa gây lỗi, nhưng chỉ cần ai đó
+        # đem cell ra dùng ngoài vòng lặp là mọi dòng sẽ lấy giá trị cuối cùng.
+        def cell(metric, m=m, cid=cid):
             v = m.get(metric)
             if v is None:
                 return "-"
@@ -228,7 +231,7 @@ def _build_chunks_md(results: list[dict]) -> str:
         cfg = get_config(r["config_id"])
         parts.append(f"### {cfg.label()}  "
                      f"*(tổng {r['n_chunks_total']} chunk)*")
-        for i, (c, s) in enumerate(zip(r["retrieved_chunks"], r["retrieval_scores"])):
+        for i, (c, s) in enumerate(zip(r["retrieved_chunks"], r["retrieval_scores"], strict=True)):
             snippet = c[:300] + ("…" if len(c) > 300 else "")
             parts.append(f"- **#{i + 1}** (score {s:.3f}): {snippet}")
         parts.append("")

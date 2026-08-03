@@ -6,7 +6,7 @@ Mỗi cấu hình mô tả đầy đủ một pipeline: chunk → embed → retr
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
