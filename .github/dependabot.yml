@@ -5,6 +5,14 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    # Every line in requirements.txt is a `>=` floor, not a pin. The default
+    # strategy raises those floors whenever anything releases — `numpy>=1.24.0`
+    # becomes `numpy>=2.2.6` even though the old floor already allowed 2.2.6.
+    # That buys nothing and quietly drops environments that still work,
+    # including the Hugging Face Space image. Only widen a floor when the
+    # current one genuinely excludes the new version; security updates are
+    # unaffected and still come through.
+    versioning-strategy: increase-if-necessary
     groups:
       # torch and transformers move together; a version skew between them
       # breaks model loading rather than failing at install time.
